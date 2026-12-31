@@ -1,0 +1,27 @@
+#apps .deck { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; touch-action: pan-y pinch-zoom; }
+.deck > .products { grid-area: 1/1; }
+.deck > .products[inert] { visibility: hidden; }
+/* Slides share the tallest card's grid area. Anchor text to the top and
+   actions to the bottom so different description lengths do not shift them. */
+#apps .deck .product:only-child .productcopy {
+  align-self: stretch;
+  justify-content: flex-start;
+  padding-block: clamp(40px, 5.7vw, 72px);
+}
+#apps .deck .product:only-child .productcopy .more { margin-top: auto; }
+.deck-buttons { display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: var(--space-3); }
+.deck-buttons button { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; border: 1px solid var(--line); border-radius: 50%; padding: 0; background: none; color: inherit; }
+.deck-buttons button[data-deck-action="next"] svg { transform: rotate(180deg); }
+.deck-buttons button:not(.dot):hover { background: var(--paper); border-color: var(--green); color: var(--green); }
+.deck-buttons .dot { width: 36px; border: none; background: none; }
+.dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #bdc5c0; }
+.dot[aria-current="true"]::before { background: var(--ink); }
+.deck-buttons .dot:is(:hover, :active)::before { box-shadow: 0 0 0 8px var(--media); }
+.deck-buttons .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.deck-buttons + .alllink { margin-top: var(--space-3); }
+@media (max-width: 760px) {
+  #apps .deck .product:only-child { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  #apps .deck .visual { grid-row: 1; min-height: 190px; }
+  #apps .deck .product:only-child .productcopy { padding: var(--space-4); }
+  .deck-buttons .dot { width: 44px; }
+}
